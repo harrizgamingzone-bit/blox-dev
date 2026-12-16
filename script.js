@@ -1,175 +1,129 @@
 
-/* =================================
-   BLOX DEV - APPLICATION ENGINE
-   Version 0.1
-================================= */
+(() => {
+  "use strict";
 
-const userInput = document.getElementById("userInput");
-const sendButton = document.getElementById("sendButton");
-const menuButton = document.getElementById("menuButton");
+  const sidebar = document.getElementById("sidebar");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const mobileScrim = document.getElementById("mobileScrim");
+  const breadcrumb = document.getElementById("breadcrumbCurrent");
+  const userInput = document.getElementById("userInput");
+  const messages = document.getElementById("messages");
+  const chatForm = document.getElementById("chatForm");
+  const themeButton = document.getElementById("themeButton");
 
-const departments = document.querySelectorAll(".department");
+  let selectedDepartment = "General";
 
-let selectedDepartment = "General";
+  function closeMobileMenu() {
+    sidebar.classList.remove("open");
+    mobileScrim.classList.remove("show");
+  }
 
-// Create message display
-const chatSection = document.querySelector(".chat-section");
+  mobileMenu.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+    mobileScrim.classList.toggle("show");
+  });
+  mobileScrim.addEventListener("click", closeMobileMenu);
 
-const messageContainer = document.createElement("div");
-messageContainer.id = "messages";
+  function showView(viewName, label) {
+    document.querySelectorAll(".view-panel").forEach(panel => panel.classList.remove("active"));
+    document.querySelectorAll(".simple-view").forEach(panel => panel.classList.remove("active"));
 
-messageContainer.style.cssText = `
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 20px;
-`;
+    if (viewName === "overview") {
+      document.getElementById("overviewView").classList.add("active");
+      document.getElementById("departmentsView").classList.add("active");
+      document.getElementById("assistantView").classList.add("active");
+    } else if (viewName === "assistant") {
+      document.getElementById("assistantView").classList.add("active");
+    } else {
+      const target = document.getElementById(viewName + "View");
+      if (target) target.classList.add("active");
+    }
 
-chatSection.insertBefore(
-    messageContainer,
-    chatSection.querySelector(".chat-box")
-);
-
-// Display messages
-function displayMessage(message, sender) {
-
-    const messageElement = document.createElement("div");
-
-    messageElement.style.cssText = `
-        background: ${sender === "user" ? "#302A1C" : "#1B1E26"};
-        border: 1px solid ${sender === "user" ? "#806021" : "#303540"};
-        padding: 15px;
-        border-radius: 12px;
-        color: white;
-        line-height: 1.6;
-        overflow-wrap: anywhere;
-    `;
-
-    const senderLabel = document.createElement("strong");
-
-    senderLabel.textContent =
-        sender === "user" ? "You" : "BLOX DEV";
-
-    senderLabel.style.display = "block";
-    senderLabel.style.color =
-        sender === "user" ? "#F5B927" : "#FFFFFF";
-
-    senderLabel.style.marginBottom = "7px";
-
-    const messageText = document.createElement("div");
-
-    messageText.textContent = message;
-
-    messageElement.appendChild(senderLabel);
-    messageElement.appendChild(messageText);
-
-    messageContainer.appendChild(messageElement);
-}
-
-// Select department
-departments.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        selectedDepartment = button.dataset.department;
-
-        userInput.placeholder =
-            `Ask BLOX DEV about ${selectedDepartment}...`;
-
-        userInput.focus();
-
-        departments.forEach(item => {
-            item.style.borderColor = "#303540";
-        });
-
-        button.style.borderColor = "#F5B927";
-
-        displayMessage(
-            `${selectedDepartment} department selected. What would you like to learn?`,
-            "assistant"
-        );
-
+    breadcrumb.textContent = label;
+    document.querySelectorAll(".side-nav .nav-link").forEach(link => {
+      link.classList.toggle("active", link.dataset.view === viewName);
     });
+    closeMobileMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-});
+  document.querySelectorAll("[data-view]").forEach(button => {
+    button.addEventListener("click", () => showView(button.dataset.view, button.querySelector("span:nth-child(2)")?.textContent || "Overview"));
+  });
 
-// Send message
-function sendMessage() {
+  function selectDepartment(name) {
+    selectedDepartment = name;
+    document.querySelectorAll("[data-department]").forEach(button => {
+      button.classList.toggle("active", button.dataset.department === name);
+    });
+    userInput.placeholder = `Ask BLOX DEV about ${name.toLowerCase()}...`;
+    showView("assistant", "AI Assistant");
+    addMessage(`${name} workspace selected. What would you like to learn or work on?`, "assistant");
+    userInput.focus();
+  }
 
-    const message = userInput.value.trim();
+  document.querySelectorAll("[data-department]").forEach(button => {
+    button.addEventListener("click", () => selectDepartment(button.dataset.department));
+  });
 
+  function addMessage(text, sender) {
+    const row = document.createElement("div");
+    row.className = `message ${sender}`;
+    const avatar = document.createElement("span");
+    avatar.className = "message-avatar";
+    avatar.textContent = sender === "user" ? "YOU" : "BD";
+    const body = document.createElement("div");
+    const label = document.createElement("strong");
+    label.textContent = sender === "user" ? "YOU" : "BLOX DEV";
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    body.append(label, paragraph);
+    row.append(avatar, body);
+    messages.appendChild(row);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function sendMessage(text) {
+    const message = (text ?? userInput.value).trim();
     if (!message) return;
-
-    displayMessage(message, "user");
-
+    addMessage(message, "user");
     userInput.value = "";
-
-    displayMessage(
-        `Your question has been received under the ${selectedDepartment} department.
-
-BLOX DEV's AI engine is not connected yet. We're currently building its intelligence system.
-
-Your question will be ready for the AI integration stage!`,
-        "assistant"
+    addMessage(
+      `Your message is saved in this preview session under ${selectedDepartment}.\n\nThe BLOX DEV AI engine is not connected yet. This interface is ready for the future AI integration.`,
+      "assistant"
     );
+    userInput.focus();
+  }
 
-}
+  chatForm.addEventListener("submit", event => {
+    event.preventDefault();
+    sendMessage();
+  });
 
-// Button interaction
-sendButton.addEventListener("click", sendMessage);
+  document.querySelectorAll("[data-prompt]").forEach(button => {
+    button.addEventListener("click", () => sendMessage(button.dataset.prompt));
+  });
 
-// Enter to send, Shift + Enter for new line
-userInput.addEventListener("keydown", event => {
+  document.getElementById("startLearning").addEventListener("click", () => {
+    showView("learning", "Learning hub");
+  });
 
-    if (event.key === "Enter" && !event.shiftKey) {
+  themeButton.addEventListener("click", () => {
+    document.body.classList.toggle("reduce-motion");
+    const reduced = document.body.classList.contains("reduce-motion");
+    themeButton.textContent = reduced ? "▶" : "◐";
+    themeButton.setAttribute("aria-label", reduced ? "Enable animations" : "Reduce animations");
+    themeButton.title = reduced ? "Enable animations" : "Reduce animations";
+  });
 
-        event.preventDefault();
+  document.getElementById("profileButton").addEventListener("click", () => {
+    addMessage("You're using the BLOX DEV free preview workspace. Profile features will arrive in a later update.", "assistant");
+    showView("assistant", "AI Assistant");
+  });
 
-        sendMessage();
-
-    }
-
-});
-
-// Menu interaction
-menuButton.addEventListener("click", () => {
-
-    const existingMenu = document.getElementById("bloxMenu");
-
-    if (existingMenu) {
-        existingMenu.remove();
-        return;
-    }
-
-    const menu = document.createElement("div");
-
-    menu.id = "bloxMenu";
-
-    menu.style.cssText = `
-        position: absolute;
-        right: 24px;
-        top: 85px;
-        background: #1B1E26;
-        border: 1px solid #F5B927;
-        border-radius: 12px;
-        padding: 18px;
-        z-index: 10;
-        color: white;
-        min-width: 190px;
-    `;
-
-    menu.innerHTML = `
-        <strong style="color:#F5B927">BLOX DEV</strong>
-        <p style="margin-top:12px;font-size:13px">
-            Version 0.1
-        </p>
-        <p style="margin-top:8px;font-size:13px;color:#A3A8B3">
-            AI engine: In development
-        </p>
-    `;
-
-    document.querySelector(".header").appendChild(menu);
-
-});
-
-console.log("BLOX DEV application initialized.");
+  // Start with the complete dashboard visible.
+  document.getElementById("overviewView").classList.add("active");
+  document.getElementById("departmentsView").classList.add("active");
+  document.getElementById("assistantView").classList.add("active");
+  console.log("BLOX DEV V0.2 interface initialized.");
+})();
