@@ -7,10 +7,17 @@
   <meta name="theme-color" content="#090b10">
 
   <title>BLOX DEV</title>
-  <meta name="description" content="Your Roblox development learning and creation assistant.">
+
+  <meta
+    name="description"
+    content="Your Roblox development learning and creation assistant."
+  >
 
   <!-- PWA Manifest -->
   <link rel="manifest" href="./manifest.json">
+
+  <!-- App Icon -->
+  <link rel="icon" href="./icon-192.png" type="image/png">
 
   <!-- Website Styles -->
   <link rel="stylesheet" href="./style.css">
@@ -18,12 +25,16 @@
 
 <body>
 
+  <!-- BLOX DEV Application -->
   <div id="app">
-    <!-- BLOX DEV interface is loaded here -->
+    <!-- Your interface is managed by script.js -->
   </div>
 
-  <!-- Main JavaScript -->
+  <!-- Main Application JavaScript -->
   <script src="./script.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script src="./register-sw.js"></script>
 
 </body>
 </html>
