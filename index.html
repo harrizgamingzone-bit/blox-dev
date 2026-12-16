@@ -2,109 +2,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#111318">
-
-    <title>BLOX DEV - Roblox Development AI</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="BLOX DEV — your Roblox development workspace.">
+  <title>BLOX DEV — Developer Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="BLOX DEV home">
+        <span class="brand-mark"><span class="brand-diamond"></span><span class="brand-helmet">⌁</span></span>
+        <span class="brand-copy"><strong>BLOX<span>DEV</span></strong><small>CREATOR WORKSPACE</small></span>
+      </a>
 
-    <div class="app">
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span><span>Overview</span><kbd>01</kbd></button>
+        <button class="nav-link" data-view="assistant"><span class="nav-icon">✳</span><span>AI Assistant</span><kbd>02</kbd></button>
+        <button class="nav-link" data-view="learning"><span class="nav-icon">⌘</span><span>Learning hub</span><kbd>03</kbd></button>
+        <button class="nav-link" data-view="projects"><span class="nav-icon">▤</span><span>My projects</span><kbd>04</kbd></button>
+      </nav>
 
-        <header class="header">
-            <div class="brand">
-                <div class="logo">B</div>
-                <div>
-                    <h2>BLOX DEV</h2>
-                    <p>Roblox Development AI</p>
-                </div>
+      <div class="workspace-label department-label">DEPARTMENTS</div>
+      <nav class="side-nav department-nav" aria-label="Development departments">
+        <button class="nav-link" data-department="Scripting"><span class="dept-dot scripting-dot">⌨</span><span>Scripting</span></button>
+        <button class="nav-link" data-department="VFX"><span class="dept-dot vfx-dot">✧</span><span>Visual effects</span></button>
+        <button class="nav-link" data-department="SFX"><span class="dept-dot sfx-dot">♫</span><span>Sound design</span></button>
+        <button class="nav-link" data-department="Building"><span class="dept-dot building-dot">▧</span><span>Building</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-card">
+          <span class="status-line"><i></i> SYSTEM ONLINE</span>
+          <p>Workspace interface</p>
+          <small>AI engine connection: pending</small>
+        </div>
+        <button class="profile-button" id="profileButton">
+          <span class="avatar">BD</span>
+          <span class="profile-copy"><strong>Creator</strong><small>Free workspace</small></span>
+          <span class="profile-more">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-right">
+          <span class="build-tag"><i></i> V0.2 PREVIEW</span>
+          <button class="icon-button" id="themeButton" aria-label="Toggle visual effect">◐</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="hero-panel view-panel" id="overviewView">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CREATIVE COMMAND CENTER</div>
+              <h1>Build beyond<br><span>the ordinary.</span></h1>
+              <p class="hero-description">Your space to learn, experiment and level up your Roblox development skills — one creation at a time.</p>
+              <button class="primary-button" id="startLearning">Explore workspace <span>↗</span></button>
             </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+              <div class="core-grid"></div>
+              <div class="core-cube"><span></span></div>
+              <div class="visual-cross cross-one">+</div><div class="visual-cross cross-two">+</div>
+              <div class="visual-code code-one">01 / CREATE</div>
+              <div class="visual-code code-two">BUILD_MODE: ON</div>
+              <div class="scan-line"></div>
+            </div>
+            <div class="hero-index">BD<span>_</span>002</div>
+          </div>
+          <div class="hero-footer">
+            <span><i class="tiny-pulse"></i> READY WHEN YOU ARE</span>
+            <span>LEARN&nbsp; / &nbsp;CREATE&nbsp; / &nbsp;REPEAT</span>
+          </div>
+        </section>
 
-            <button id="menuButton">☰</button>
-        </header>
+        <section class="section-block view-panel" id="departmentsView">
+          <div class="section-heading">
+            <div><div class="eyebrow">CHOOSE YOUR SPECIALTY</div><h2>Development sectors<span class="gold-dot">.</span></h2></div>
+            <span class="section-counter">04 MODULES AVAILABLE</span>
+          </div>
+          <div class="sector-grid">
+            <button class="sector-card" data-department="Scripting">
+              <div class="sector-top"><span class="sector-symbol">{ }</span><span class="sector-number">01 / CODE</span></div>
+              <div><h3>Scripting</h3><p>Learn Luau, understand systems and troubleshoot your code.</p></div>
+              <div class="sector-bottom"><span>OPEN MODULE</span><b>↗</b></div>
+              <span class="sector-glow"></span>
+            </button>
+            <button class="sector-card" data-department="VFX">
+              <div class="sector-top"><span class="sector-symbol">✳</span><span class="sector-number">02 / VISUALS</span></div>
+              <div><h3>Visual effects</h3><p>Explore particles, beams, trails and impact effects.</p></div>
+              <div class="sector-bottom"><span>OPEN MODULE</span><b>↗</b></div>
+              <span class="sector-glow"></span>
+            </button>
+            <button class="sector-card" data-department="SFX">
+              <div class="sector-top"><span class="sector-symbol">♫</span><span class="sector-number">03 / AUDIO</span></div>
+              <div><h3>Sound design</h3><p>Shape atmosphere with sound, timing and audio systems.</p></div>
+              <div class="sector-bottom"><span>OPEN MODULE</span><b>↗</b></div>
+              <span class="sector-glow"></span>
+            </button>
+            <button class="sector-card" data-department="Building">
+              <div class="sector-top"><span class="sector-symbol">▧</span><span class="sector-number">04 / WORLD</span></div>
+              <div><h3>Building</h3><p>Develop stronger environments, models and 3D spaces.</p></div>
+              <div class="sector-bottom"><span>OPEN MODULE</span><b>↗</b></div>
+              <span class="sector-glow"></span>
+            </button>
+          </div>
+        </section>
 
-        <main class="main">
+        <section class="section-block assistant-preview view-panel" id="assistantView">
+          <div class="section-heading">
+            <div><div class="eyebrow">YOUR DEVELOPMENT PARTNER</div><h2>BLOX DEV assistant<span class="gold-dot">.</span></h2></div>
+            <span class="engine-status"><i></i> ENGINE NOT CONNECTED</span>
+          </div>
+          <div class="assistant-layout">
+            <div class="assistant-intro">
+              <div class="assistant-orb"><span>BD</span><i></i></div>
+              <h3>What are we<br>working on?</h3>
+              <p>Choose a department, ask a question or start with one of the suggested prompts.</p>
+              <div class="assistant-note"><span>i</span> This is the interface preview. AI replies will be enabled after the engine is connected.</div>
+            </div>
+            <div class="chat-panel">
+              <div class="chat-top"><span><i></i> NEW SESSION</span><span class="mono">SESSION_0001</span></div>
+              <div class="messages" id="messages">
+                <div class="welcome-message"><span class="message-avatar">BD</span><div><strong>BLOX DEV</strong><p>Welcome to your development workspace. What would you like to learn or create?</p></div></div>
+              </div>
+              <div class="prompt-chips">
+                <button data-prompt="Teach me the basics of Luau variables">Learn Luau basics</button>
+                <button data-prompt="How do I create a particle effect in Roblox Studio?">Create a particle effect</button>
+                <button data-prompt="Help me plan a low-poly Roblox environment">Plan a 3D environment</button>
+              </div>
+              <form class="composer" id="chatForm">
+                <textarea id="userInput" rows="1" placeholder="Ask about Roblox development..." aria-label="Message BLOX DEV"></textarea>
+                <button type="submit" id="sendButton" aria-label="Send message">↑</button>
+              </form>
+              <div class="composer-foot"><span>SHIFT + ENTER FOR NEW LINE</span><span>PREVIEW MODE · NO AI CONNECTION</span></div>
+            </div>
+          </div>
+        </section>
 
-            <section class="welcome">
-                <span class="welcome-tag">YOUR DEVELOPMENT PARTNER</span>
+        <section class="section-block simple-view view-panel" id="learningView">
+          <div class="eyebrow">LEVEL UP YOUR SKILLS</div><h2>Learning hub<span class="gold-dot">.</span></h2>
+          <p class="simple-description">A structured learning space for Roblox creators is coming next.</p>
+          <div class="coming-panel"><span class="coming-icon">⌘</span><div><strong>Learning paths are in development</strong><p>We'll add beginner-friendly lessons, guided exercises and skill milestones here.</p></div><span class="coming-status">COMING NEXT</span></div>
+        </section>
 
-                <h1>What are we building today?</h1>
+        <section class="section-block simple-view view-panel" id="projectsView">
+          <div class="eyebrow">YOUR CREATION LOG</div><h2>My projects<span class="gold-dot">.</span></h2>
+          <p class="simple-description">Keep your Roblox development ideas and projects organized.</p>
+          <div class="coming-panel"><span class="coming-icon">▤</span><div><strong>Project management is in development</strong><p>Project notes, progress tracking and saved sessions will arrive in a future update.</p></div><span class="coming-status">COMING NEXT</span></div>
+        </section>
 
-                <p>
-                    Learn, create and improve your Roblox
-                    development skills with BLOX DEV.
-                </p>
-            </section>
-
-            <section class="departments">
-
-                <h2>Development departments</h2>
-
-                <div class="department-grid">
-
-                    <button class="department" data-department="Scripting">
-                        <span>⌨️</span>
-                        <strong>Scripting</strong>
-                        <small>Learn Luau & debug code</small>
-                    </button>
-
-                    <button class="department" data-department="VFX">
-                        <span>✨</span>
-                        <strong>VFX</strong>
-                        <small>Create visual effects</small>
-                    </button>
-
-                    <button class="department" data-department="SFX">
-                        <span>🔊</span>
-                        <strong>SFX</strong>
-                        <small>Learn sound design</small>
-                    </button>
-
-                    <button class="department" data-department="Building">
-                        <span>🧱</span>
-                        <strong>Building</strong>
-                        <small>Master 3D environments</small>
-                    </button>
-
-                </div>
-
-            </section>
-
-            <section class="chat-section">
-
-                <h2>Ask BLOX DEV</h2>
-
-                <div class="chat-box">
-
-                    <textarea
-                        id="userInput"
-                        placeholder="Ask anything about Roblox development..."
-                    ></textarea>
-
-                    <button id="sendButton">➤</button>
-
-                </div>
-
-                <p class="disclaimer">
-                    BLOX DEV AI is currently under development.
-                </p>
-
-            </section>
-
-        </main>
-
-        <footer>
-            BLOX DEV © 2026 · Built for creators.
+        <footer class="page-footer">
+          <span><b>BLOX DEV</b> &nbsp; / &nbsp; BUILT FOR CREATORS</span>
+          <span>INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH ROBLOX</span>
         </footer>
-
-    </div>
-
-    <script src="script.js"></script>
-
+      </div>
+    </main>
+  </div>
+  <div class="mobile-scrim" id="mobileScrim"></div>
+  <script src="script.js"></script>
 </body>
 </html>
