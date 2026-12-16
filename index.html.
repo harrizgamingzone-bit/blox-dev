@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111318">
+
+    <title>BLOX DEV - Roblox Development AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header class="header">
+            <div class="brand">
+                <div class="logo">B</div>
+                <div>
+                    <h2>BLOX DEV</h2>
+                    <p>Roblox Development AI</p>
+                </div>
+            </div>
+
+            <button id="menuButton">☰</button>
+        </header>
+
+        <main class="main">
+
+            <section class="welcome">
+                <span class="welcome-tag">YOUR DEVELOPMENT PARTNER</span>
+
+                <h1>What are we building today?</h1>
+
+                <p>
+                    Learn, create and improve your Roblox
+                    development skills with BLOX DEV.
+                </p>
+            </section>
+
+            <section class="departments">
+
+                <h2>Development departments</h2>
+
+                <div class="department-grid">
+
+                    <button class="department" data-department="Scripting">
+                        <span>⌨️</span>
+                        <strong>Scripting</strong>
+                        <small>Learn Luau & debug code</small>
+                    </button>
+
+                    <button class="department" data-department="VFX">
+                        <span>✨</span>
+                        <strong>VFX</strong>
+                        <small>Create visual effects</small>
+                    </button>
+
+                    <button class="department" data-department="SFX">
+                        <span>🔊</span>
+                        <strong>SFX</strong>
+                        <small>Learn sound design</small>
+                    </button>
+
+                    <button class="department" data-department="Building">
+                        <span>🧱</span>
+                        <strong>Building</strong>
+                        <small>Master 3D environments</small>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section class="chat-section">
+
+                <h2>Ask BLOX DEV</h2>
+
+                <div class="chat-box">
+
+                    <textarea
+                        id="userInput"
+                        placeholder="Ask anything about Roblox development..."
+                    ></textarea>
+
+                    <button id="sendButton">➤</button>
+
+                </div>
+
+                <p class="disclaimer">
+                    BLOX DEV AI is currently under development.
+                </p>
+
+            </section>
+
+        </main>
+
+        <footer>
+            BLOX DEV © 2026 · Built for creators.
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
