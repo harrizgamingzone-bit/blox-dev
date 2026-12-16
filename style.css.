@@ -1,0 +1,264 @@
+
+/* =================================
+   BLOX DEV - MAIN DESIGN
+================================= */
+
+:root {
+    --background: #111318;
+    --surface: #1B1E26;
+    --surface-light: #252A35;
+    --gold: #F5B927;
+    --gold-light: #FFD66B;
+    --text: #FFFFFF;
+    --muted: #A3A8B3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button, textarea {
+    font: inherit;
+}
+
+.app {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #292D36;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: #171717;
+    font-size: 25px;
+    font-weight: 900;
+    border-radius: 13px;
+}
+
+.brand h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+#menuButton {
+    background: var(--surface);
+    color: white;
+    border: 1px solid #343945;
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 20px;
+}
+
+/* MAIN */
+
+.main {
+    padding-top: 65px;
+}
+
+.welcome-tag {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    max-width: 650px;
+    margin-top: 15px;
+    line-height: 1.15;
+}
+
+.welcome p {
+    color: var(--muted);
+    margin-top: 15px;
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+/* DEPARTMENTS */
+
+.departments {
+    margin-top: 55px;
+}
+
+.departments h2,
+.chat-section h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.department {
+    text-align: left;
+    background: var(--surface);
+    color: white;
+    border: 1px solid #303540;
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 140px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.department:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    background: var(--surface-light);
+}
+
+.department span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 13px;
+}
+
+.department strong {
+    display: block;
+    font-size: 16px;
+}
+
+.department small {
+    display: block;
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+/* CHAT */
+
+.chat-section {
+    margin-top: 55px;
+}
+
+.chat-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid #373C48;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.chat-box:focus-within {
+    border-color: var(--gold);
+}
+
+.chat-box textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 65px;
+    resize: vertical;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.chat-box textarea::placeholder {
+    color: #858B98;
+}
+
+#sendButton {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 11px;
+    background: var(--gold);
+    color: #171717;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#sendButton:hover {
+    background: var(--gold-light);
+}
+
+.disclaimer {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 60px 0 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .app {
+        padding: 18px;
+    }
+
+    .main {
+        padding-top: 45px;
+    }
+
+    .department {
+        padding: 17px;
+        min-height: 130px;
+    }
+
+    .department-grid {
+        gap: 11px;
+    }
+}
+
+/* DESKTOP */
+
+@media (min-width: 800px) {
+    .department-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
